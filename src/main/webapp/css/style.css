@@ -1,0 +1,164 @@
+@charset "UTF-8";
+
+* {
+	 margin: 0;
+ 	padding: 0;
+	}
+	
+table {
+ 	border-collapse: collapse;
+	}
+	
+table, td, th {
+	 border: solid 1px #000000;
+	}
+	
+td, th {
+	 padding: 5px 10px;
+	}
+	
+img {
+	 max-height: 100px;
+	}
+	
+header {
+	 background-color: #336633;
+	}
+	
+h1 {
+	 color: #ffffff;
+	 padding-top: 20px;
+	 padding-bottom: 10px;
+	 text-align: center;
+	}
+	
+main {
+	max-width: 800px;
+	  margin: 40px auto;
+	  padding: 0 20px;
+	 
+	}
+	
+.buttonArea {
+	 margin-top: 10px;
+	 margin-bottom: 10px;
+	}
+
+.grid {
+	display: grid; 								/* グリッドビューにする宣言 */
+	grid-template-columns: repeat(4, 1fr); 		/* 横並びで４回繰り返し、均等幅 */
+	row-gap: 2px; 								/* 行と行の間隔を２ピクセルにする */
+	column-gap: 2px; 							/* 列と列の間隔を２ピクセルにする */
+	}
+	
+.grid-item {
+	border: 1px solid #aaa;
+	padding: 5px;
+	text-align: center;
+	background-color: #fff;
+	}
+
+.grid-item img {
+	max-height: 100px;
+	max-width: 100%;
+	object-fit: contain;
+	display: block;
+	margin: 0 auto 5px;
+	}
+
+.caption {
+	font-size: 0.9em;
+	text-align: left;
+	}
+	
+/* スマホ画面用レスポンシブ対応 */
+@media (max-width: 768px) {
+.grid {
+	grid-template-columns: repeat(2, 1fr); /* 2列にする */
+	column-gap: 8px;
+	row-gap: 8px;
+}
+
+main {
+	padding: 10px;
+	margin: 20px auto;
+}
+
+.buttonArea {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.buttonArea button {
+	width: 100%;
+	max-width: 300px;
+	font-size: 1.1em;
+}
+
+.grid-item img {
+	max-height: 80px;
+}
+}
+
+/* アップロード画面用フォーム（uploadform.html） */
+.upload-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 20px;
+	background-color: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 0 10px rgba(0,0,0,0.05);
+	max-width: 500px;
+	margin: 0 auto;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: bold;
+	font-size: 1em;
+}
+
+.form-group input[type="file"] {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	background-color: #f9f9f9;
+}
+
+/* 送信ボタンも再利用 */
+.upload-form .buttonArea {
+	display: flex;
+	justify-content: center;
+	margin-top: 10px;
+}
+
+.upload-form .buttonArea button {
+	padding: 10px 20px;
+	font-size: 1em;
+	border-radius: 6px;
+	border: none;
+	background-color: #336633;
+	color: #fff;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+.upload-form .buttonArea button:hover {
+	background-color: #2a552a;
+}
+
+/* スマホ対応（既存と統合） */
+@media (max-width: 768px) {
+	.upload-form {
+		padding: 15px;
+	}
+
+	.form-group input[type="file"] {
+		font-size: 0.95em;
+	}
+}
